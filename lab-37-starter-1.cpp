@@ -25,7 +25,19 @@ int main() {
         hash_table[idx].push_back(line);
     }
 
-
+    //for loop to output the first 100 map entries
+    int count = 0;
+    for (auto entry : hash_table) {
+        if (count == 100) {
+            break; 
+        }
+        cout << "Hash index " << entry.first << ": ";
+        for (string code : entry.second) {
+            cout << code << " ";
+        }
+        cout << endl;
+        count++;
+    }
     return 0;
 }
 
