@@ -2,12 +2,15 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 
 using namespace std;
 
 int sum_ascii(string str);
 
 int main() {
+    map<int, list<string>> hash_table;
     ifstream fin("lab-37-data-3.txt");
 
     //file open validation
