@@ -71,11 +71,20 @@ int main() {
                 cin >> target;
                 int tgkey = gen_hash_index(target);
                 auto it = hash_table.find(tgkey);
+                bool found = false;
                 if (it != hash_table.end()) {
-                    
+                    for (string code : it-> second) {
+                        if (code == target) {
+                        found = true;
+                        break;
+                        }
+                    }
+                }
+                if (found) {
+                    cout << target << " found at hash index " << tgkey << endl;
                 }
                 else {
-                    cout << tgkey << "Not found in the hash table." << endl;
+                    cout << target << " not found in the hash table." << endl;
                 }
                 break;
             }
@@ -85,8 +94,11 @@ int main() {
             case 4: {
                 break;
             }
+            case 5: {
+
+            } 
             default: {
-                cout << "Invalid input!";
+                cout << "Invalid input!" << endl;
                 break;
             }
         }
