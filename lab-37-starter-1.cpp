@@ -95,7 +95,8 @@ int main() {
                 break;
             }
             case 5: {
-
+                cout << "Goodbye!" << endl;
+                break;
             } 
             default: {
                 cout << "Invalid input!" << endl;
