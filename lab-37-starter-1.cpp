@@ -122,7 +122,36 @@ int main() {
                 break;
             }
             case 5: {
-               
+                string target;
+                string nkey;
+                cout << "Enter the code you would like to modify: ";
+                cin >> target;
+                int tgkey = gen_hash_index(target);
+                auto it = hash_table.find(tgkey);
+                bool found = false;
+                if (it != hash_table.end()) {
+                    for (string code : it-> second) {
+                        if (code == target) {
+                            cout << "Enter new key: ";
+                            cin >> nkey;
+                            if (nkey == target) {
+                                cout << "Nothing to change!" << endl;
+                                break;
+                            }
+                            int nidx = gen_hash_index(nkey);
+                            hash_table[nidx].push_back(nkey);
+                            it->second.remove(target);
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                if (found) {
+                    cout << target << " replaced with " << nkey << endl;
+                }
+                else if (nkey != target && !found) {
+                    cout << target << " not found in the hash table." << endl;
+                }
                 break;
             } 
             case 6: {
