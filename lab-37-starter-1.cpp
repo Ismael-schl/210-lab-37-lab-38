@@ -45,6 +45,7 @@ int main() {
         hash_table[idx].push_back(line);
     }
 
+    //choice loop that performs the functions specified in main_menu()
     int choice = 0;
     while (choice != 6) {
         choice = main_menu();
