@@ -15,7 +15,7 @@ int main_menu() {
     //Engine loop
     while (true) {
         cout << "*** Hash Table Manager ***" << endl;
-        cout << "[1] Print the first 100 entries" << endl << "[2] Search for a key" << endl << "[3] Add a key" << endl << "[4] Remove a key" << "[5] Modify a key" << endl << "[6] Exit" << endl;
+        cout << "[1] Print the first 100 entries" << endl << "[2] Search for a key" << endl << "[3] Add a key" << endl << "[4] Remove a key" << endl <<  "[5] Modify a key" << endl << "[6] Exit" << endl;
         cout << "Choice --> ";
         cin >> choice;
         if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5 || choice == 6) {
@@ -107,16 +107,23 @@ int main() {
                 if (it != hash_table.end()) {
                     for (string code : it-> second) {
                         if (code == target) {
-                        found = true;
-                        break;
+                            it->second.remove(target);
+                            found = true;
+                            break;
                         }
                     }
                 }
                 if (found) {
-                    
+                    cout << target << " removed." << endl;
+                }
+                else {
+                    cout << target << " not found in the hash table." << endl;
+                }
                 break;
+            }
             case 5: {
-               break;
+               
+                break;
             } 
             case 6: {
                 cout << "Goodbye!" << endl;
