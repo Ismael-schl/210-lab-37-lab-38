@@ -98,6 +98,7 @@ int main() {
                 cout << nkey << " added to the hash table." << endl;
                 break;
             }
+            //searches for target key, then removes it if found.
             case 4: {
                 string target;
                 cout << "Enter the code you would like to remove: ";
@@ -122,6 +123,7 @@ int main() {
                 }
                 break;
             }
+            //searches for target, then gives the user the ability to modify
             case 5: {
                 string target;
                 string nkey;
