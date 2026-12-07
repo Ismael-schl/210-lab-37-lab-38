@@ -98,9 +98,23 @@ int main() {
                 break;
             }
             case 4: {
-                
+                string target;
+                cout << "Enter the code you would like to remove: ";
+                cin >> target;
+                int tgkey = gen_hash_index(target);
+                auto it = hash_table.find(tgkey);
+                bool found = false;
+                if (it != hash_table.end()) {
+                    for (string code : it-> second) {
+                        if (code == target) {
+                        found = true;
+                        break;
+                        }
+                    }
+                }
+                if (found) {
+                    
                 break;
-            }
             case 5: {
                break;
             } 
