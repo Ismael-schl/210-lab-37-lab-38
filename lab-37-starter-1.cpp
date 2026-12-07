@@ -1,4 +1,4 @@
-//Lab 37 | COMSC 210 | Ismael Hadi
+//Lab 38 | COMSC 210 | Ismael Hadi
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -9,6 +9,25 @@ using namespace std;
 
 int gen_hash_index(string str);
 
+//Choice selector menu inspired by my binaryt tree manager
+int main_menu() {
+    int choice = 0;
+    //Engine loop
+    while (true) {
+        cout << "*** Hash Table Manager ***" << endl;
+        cout << "[1] Print the first 100 entries" << endl << "[2] Search for a key" << endl << "[3] Remove a key" << endl << "[4] Modify a key" << endl << "[5] Exit" << endl;
+        cout << "Choice --> ";
+        cin >> choice;
+        if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5) {
+            return choice;
+        }
+        else {
+            cout << "Choice must be an integer between 1 and 5, try again" << endl;
+            cin.clear();
+            cin.ignore(10000, '\n');
+        }
+    }
+};
 int main() {
     map<int, list<string>> hash_table;
     ifstream fin("lab-37-data-3.txt");
@@ -25,19 +44,38 @@ int main() {
         hash_table[idx].push_back(line);
     }
 
-    //for loop to output the first 100 map entries
-    int count = 0;
-    for (auto entry : hash_table) {
-        if (count == 100) {
-            break; 
+    int choice = 0;
+    while (choice != 5) {
+        choice = main_menu();
+        switch (choice) {
+            case 1: {
+                cout << "Outputting first 100 entries: " << endl;
+                int count = 0;
+                for (auto entry : hash_table) {
+                    if (count == 100) {
+                        break; 
+                    }
+                     cout << "Hash index " << entry.first << ": ";
+                    for (string code : entry.second) {
+                        cout << code << " ";
+                    }
+                    cout << endl;
+                    count++;
+                }
+                break;
+            }
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            default:
+                break;
         }
-        cout << "Hash index " << entry.first << ": ";
-        for (string code : entry.second) {
-            cout << code << " ";
-        }
-        cout << endl;
-        count++;
     }
+
+    
     return 0;
 }
 
