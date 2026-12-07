@@ -28,6 +28,7 @@ int main_menu() {
         }
     }
 };
+
 int main() {
     map<int, list<string>> hash_table;
     ifstream fin("lab-37-data-3.txt");
@@ -64,14 +65,30 @@ int main() {
                 }
                 break;
             }
-            case 2:
+            case 2: {
+                string target;
+                cout << "Enter the code you would like to search for: ";
+                cin >> target;
+                int tgkey = gen_hash_index(target);
+                auto it = hash_table.find(tgkey);
+                if (it != hash_table.end()) {
+                    
+                }
+                else {
+                    cout << tgkey << "Not found in the hash table." << endl;
+                }
                 break;
-            case 3:
+            }
+            case 3: {
                 break;
-            case 4:
+            }
+            case 4: {
                 break;
-            default:
+            }
+            default: {
+                cout << "Invalid input!";
                 break;
+            }
         }
     }
 
