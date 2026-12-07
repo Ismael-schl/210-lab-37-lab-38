@@ -15,14 +15,14 @@ int main_menu() {
     //Engine loop
     while (true) {
         cout << "*** Hash Table Manager ***" << endl;
-        cout << "[1] Print the first 100 entries" << endl << "[2] Search for a key" << endl << "[3] Remove a key" << endl << "[4] Modify a key" << endl << "[5] Exit" << endl;
+        cout << "[1] Print the first 100 entries" << endl << "[2] Search for a key" << endl << "[3] Add a key" << endl << "[4] Remove a key" << "[5] Modify a key" << endl << "[6] Exit" << endl;
         cout << "Choice --> ";
         cin >> choice;
-        if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5) {
+        if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5 || choice == 6) {
             return choice;
         }
         else {
-            cout << "Choice must be an integer between 1 and 5, try again" << endl;
+            cout << "Choice must be an integer between 1 and 6, try again" << endl;
             cin.clear();
             cin.ignore(10000, '\n');
         }
@@ -46,7 +46,7 @@ int main() {
     }
 
     int choice = 0;
-    while (choice != 5) {
+    while (choice != 6) {
         choice = main_menu();
         switch (choice) {
             case 1: {
@@ -89,15 +89,25 @@ int main() {
                 break;
             }
             case 3: {
+                cout << "Enter the key you would like to add: ";
+                string nkey;
+                cin >> nkey;
+                int nidx = gen_hash_index(nkey);
+                hash_table[nidx].push_back(nkey);
+                cout << nkey << " added to the hash table." << endl;
                 break;
             }
             case 4: {
+                
                 break;
             }
             case 5: {
+               break;
+            } 
+            case 6: {
                 cout << "Goodbye!" << endl;
                 break;
-            } 
+            }
             default: {
                 cout << "Invalid input!" << endl;
                 break;
